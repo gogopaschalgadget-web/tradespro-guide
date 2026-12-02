@@ -96,6 +96,41 @@ img {max-width: 100%; display: block;}
   .prompts-grid {grid-template-columns: 1fr;} .nav-links {display: none;} .section-header h2 {font-size: 1.5rem;}
 }
 </style>
+<style>/* top of page, direction B */
+.pb-top{background:#fff;color:#1a1a2e;border-bottom:1px solid #d9dee7;padding:1.4rem 1.5rem 2.2rem}
+.pb-inner{max-width:1000px;margin:0 auto}
+.pb-crumb{font-size:.85rem;color:#475569;margin-bottom:1.4rem}
+.pb-crumb a{color:#1e3a8a;text-decoration:underline;text-underline-offset:3px}
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.pb-kind{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#14213d;padding:.25rem .6rem;margin-bottom:.9rem}
+.pb-id h1{font-size:2.4rem;font-weight:800;line-height:1.1;letter-spacing:-.025em;color:#0f1b2d;margin-bottom:.9rem}
+.pb-sum{font-size:1.05rem;line-height:1.65;color:#334155;max-width:30rem}
+.pb-spec{border-top:2px solid #0f1b2d;font-size:.95rem}
+.pb-spec div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid #d9dee7}
+.pb-spec dt{font-weight:700;color:#0f1b2d;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding-top:.15rem}
+.pb-spec dd{color:#1e293b}
+.pb-cover{margin-top:2rem}
+.pb-cover h2{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0f1b2d;margin-bottom:.6rem}
+.pb-cover ol{list-style:none;counter-reset:c;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #0f1b2d;border-left:1px solid #d9dee7}
+.pb-cover li{counter-increment:c;border-right:1px solid #d9dee7;border-bottom:1px solid #d9dee7;padding:.7rem .8rem .8rem;font-size:.9rem;font-weight:600;color:#1e293b;line-height:1.35;background:#f8fafc}
+.pb-cover li::before{content:counter(c,decimal-leading-zero);display:block;font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-size:.75rem;font-weight:400;color:#b3441a;margin-bottom:.25rem}
+.pb-top a:focus-visible{outline:3px solid #14213d;outline-offset:3px}
+.hero.pb-band{min-height:0;padding:1.5rem 1.5rem 1.8rem;background:#0f1b2d}
+.hero.pb-band a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+.pb-buy{display:none}
+@media (max-width:768px){
+.pb-top{padding:1.1rem 1.25rem 1.8rem}
+.pb-grid{grid-template-columns:1fr;gap:1.5rem}
+.pb-id h1{font-size:1.85rem}
+.pb-spec div{grid-template-columns:7.5rem 1fr}
+.pb-cover ol{grid-template-columns:1fr 1fr}
+.hero.pb-band{padding:1.3rem 1.25rem 1.5rem}
+.pb-buy{display:block;margin:0 0 1.1rem}
+.pb-buy-btn{display:block;text-align:center;background:#c2410c;color:#fff;font-weight:700;font-size:1rem;padding:.85rem 1rem;border-radius:6px;text-decoration:none}
+.pb-buy-btn:focus-visible{outline:3px solid #14213d;outline-offset:3px}
+.pb-buy span{display:block;font-size:.85rem;color:#475569;margin-top:.5rem}
+}
+</style>
 </head>
 <body>
 
@@ -113,11 +148,44 @@ img {max-width: 100%; display: block;}
 </div>
 </nav>
 
-<section class="hero">
+<!-- Top: product sheet -->
+<header class="pb-top">
+<div class="pb-inner">
+<nav class="pb-crumb" aria-label="Breadcrumb"><a href="/prompts/">AI Prompts</a> <span aria-hidden="true">&rsaquo;</span> Plumbing contractors</nav>
+<div class="pb-grid">
+<div class="pb-id">
+<p class="pb-kind">Prompt pack</p>
+<h1>50 AI Prompts for Plumbers</h1>
+<p class="pb-buy"><a class="pb-buy-btn" href="https://kaorder59.gumroad.com/l/fntsz" target="_blank">Get All 50 Prompts →</a><span>One-time purchase. Instant download. No subscription.</span></p>
+<p class="pb-sum">Every prompt is written specifically for plumbing contractors, in real job language. Paste, fill in your details, and go.</p>
+</div>
+<dl class="pb-spec">
+<div><dt>Trade</dt><dd>Plumbing contractors</dd></div>
+<div><dt>Prompts</dt><dd>50</dd></div>
+<div><dt>Works with</dt><dd>ChatGPT, Claude, or any AI tool</dd></div>
+<div><dt>Delivery</dt><dd>Instant download</dd></div>
+<div><dt>Billing</dt><dd>One-time purchase. No subscription.</dd></div>
+</dl>
+</div>
+<div class="pb-cover">
+<h2>What the pack covers</h2>
+<ol>
+<li>Estimate templates</li>
+<li>Emergency response scripts</li>
+<li>Lead follow-up sequences</li>
+<li>Review request messages</li>
+<li>Seasonal marketing</li>
+<li>Social media content</li>
+<li>Cold outreach</li>
+<li>Contract and warranty language</li>
+<li>Hiring posts</li>
+<li>Customer check-in messages</li>
+</ol>
+</div>
+</div>
+</header>
+<section class="hero pb-band" aria-label="Get the plumbing contractors pack">
 <div class="hero-inner">
-<div class="hero-badge">⚡ 50 Copy-Paste Prompts for Plumbing Contractors</div>
-<h1>Stop Writing Estimates From Scratch. Land More Plumbing Jobs.</h1>
-<p>Estimates take forever. Emergency calls need instant responses. Customers expect follow-ups. And somehow you're supposed to post on social media too. These 50 ready-to-use AI prompts handle all of it. Paste into ChatGPT, fill in the job details, done.</p>
 <div class="hero-buttons">
 <a href="https://kaorder59.gumroad.com/l/fntsz" target="_blank" class="btn btn-primary">Get All 50 Prompts →</a>
 <a href="#sample-prompts" class="btn btn-secondary">See Free Samples First</a>
