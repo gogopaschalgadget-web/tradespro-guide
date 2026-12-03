@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refund Request | Trades Pro Tools</title>
+<meta name="description" content="Ask for a refund on a Trades Pro Tools product. The form writes the email for you; nothing is sent until you press send in your own email app.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tradesprotools.com/refund-request.html">
+<noscript><style>#rf,#lead-js{display:none}</style></noscript>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:16px;}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#1a1a2e;line-height:1.65;}
+:root{--navy:#0f1b2d;--navy2:#14213d;--rust:#b3441a;--line:#d9dee7;--ink:#1e293b;--mute:#475569;--soft:#f8fafc;--err:#b42318;}
+[hidden]{display:none !important;}
+a{color:#1e3a8a;text-underline-offset:3px;}
+.nav{background:var(--navy);padding:0 1.5rem;}
+.nav-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:64px;}
+.nav-logo{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none;}
+.nav-logo span{color:#f97316;}
+.back-link{color:rgba(255,255,255,0.85);font-size:0.9rem;font-weight:500;text-decoration:none;display:inline-block;padding:13px 0;}
+.wrap{max-width:1000px;margin:0 auto;padding:1.4rem 1.5rem 3rem;}
+.crumb{font-size:.85rem;color:var(--mute);margin-bottom:1.2rem;}
+.crumb a{display:inline-block;padding:11px 0;margin:-11px 0;}
+.kind{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--navy2);padding:.25rem .6rem;margin-bottom:.8rem;}
+h1{font-size:2.1rem;font-weight:800;line-height:1.12;letter-spacing:-.02em;color:var(--navy);margin-bottom:.7rem;}
+.lead{font-size:1.05rem;color:#334155;max-width:42rem;margin-bottom:.6rem;}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 19rem;gap:2.5rem;align-items:start;margin-top:1.6rem;}
+.spec{border-top:2px solid var(--navy);font-size:.95rem;}
+.spec div{padding:.6rem 0;border-bottom:1px solid var(--line);}
+.spec dt{font-weight:700;color:var(--navy);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;}
+.spec dd{color:var(--ink);}
+fieldset,.step{border:0;border-top:2px solid var(--navy);padding:.9rem 0 1.4rem;margin-bottom:.4rem;min-width:0;}
+legend,.step-h{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding-right:.6rem;}
+legend b,.step-h b{font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-weight:400;color:var(--rust);margin-right:.5rem;}
+.q{font-size:1.15rem;font-weight:700;color:var(--navy);margin:.2rem 0 .7rem;}
+.opt{display:flex;gap:.75rem;align-items:flex-start;border:1px solid var(--line);background:var(--soft);padding:.75rem .9rem;margin-bottom:-1px;cursor:pointer;min-height:48px;}
+.opt:hover{background:#fff7f0;}
+.opt input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:0 0 auto;accent-color:var(--navy2);}
+.opt span{color:var(--ink);font-weight:500;}
+label.f{display:block;font-weight:700;color:var(--navy);margin:1rem 0 .25rem;font-size:.95rem;}
+.hint{font-size:.88rem;color:var(--mute);margin-bottom:.35rem;}
+input[type=text],input[type=email],input[type=date],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid #64748b;border-radius:4px;padding:.65rem .75rem;min-height:46px;}
+textarea{min-height:6.5rem;resize:vertical;}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.opt:has(input:focus-visible){outline:3px solid var(--navy2);outline-offset:2px;}
+.warn{border-left:4px solid var(--rust);background:#fff7f0;padding:.6rem .8rem;margin:.5rem 0 .4rem;font-size:.92rem;color:#5b2410;}
+.err{color:var(--err);font-weight:600;font-size:.92rem;margin-top:.3rem;}
+input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--err);border-width:2px;}
+.btn{display:inline-block;font:inherit;font-weight:700;font-size:1rem;border-radius:4px;padding:.8rem 1.3rem;min-height:48px;cursor:pointer;text-align:center;text-decoration:none;border:2px solid var(--navy2);}
+.btn-p{background:var(--navy2);color:#fff;}
+.btn-p:hover{background:#000;}
+.btn-s{background:#fff;color:var(--navy2);}
+.btn-s:hover{background:var(--soft);}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem;}
+.panel{border:1px solid var(--line);border-top:3px solid var(--rust);background:var(--soft);padding:1rem 1.1rem 1.2rem;margin:.4rem 0 1rem;}
+.panel h2{font-size:1.1rem;color:var(--navy);margin-bottom:.4rem;}
+.panel p{color:#334155;margin-bottom:.6rem;}
+.panel ul{margin:0 0 .6rem 1.2rem;color:#334155;}
+.out{width:100%;font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;font-size:.9rem;min-height:12rem;background:#fff;}
+.addr{font-weight:700;word-break:break-all;}
+.status{font-size:.92rem;color:#14532d;font-weight:600;min-height:1.4rem;}
+.plain{max-width:42rem;}
+.plain pre{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);padding:.8rem;font-size:.9rem;margin:.6rem 0;}
+.note{font-size:.9rem;color:var(--mute);margin-top:1.2rem;}
+footer{background:var(--navy);color:rgba(255,255,255,0.75);padding:2rem 1.5rem;text-align:center;font-size:0.85rem;}
+footer a{color:#f97316;margin:0 .4rem;text-decoration:none;display:inline-block;padding:6px 0;}
+footer p+p{margin-top:.5rem;}
+.legal-note{max-width:60rem;margin:2rem auto 1rem;padding:0 1rem;font-size:.85rem;color:#666;text-align:center;}
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr;gap:1.5rem;}
+  h1{font-size:1.75rem;}
+  .wrap{padding:1.1rem 1rem 2.5rem;}
+  .nav{padding:0 1rem;}
+  .btn{width:100%;}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Trades<span>Pro</span></a>
+    <a href="index.html" class="back-link">&larr; Back to Home</a>
+  </div>
+</nav>
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">&rsaquo;</span> <a href="refund-policy.html">Refund Policy</a> <span aria-hidden="true">&rsaquo;</span> Refund request</nav>
+  <p class="kind">Refund request</p>
+  <h1 id="top" tabindex="-1">Ask for a refund</h1>
+  <p class="lead">Our 30-day money back guarantee: ask within 30 days of purchase and you get a full refund of the price you paid. This form writes the email for you.</p>
+  <p class="lead"><strong>Nothing is sent until you press send in your own email app.</strong> Your refund does not depend on the reason you pick. The full rules are in the <a href="refund-policy.html">Refund Policy</a>.</p>
+
+  <div class="grid">
+    <div>
+      <noscript>
+        <div class="plain">
+          <h2>JavaScript is off, so here are the same steps in plain text</h2>
+          <p>Write an email to <strong>gogopaschalgadget@gmail.com</strong>. Start the subject with "Refund request:" and then the name of the product. Put these lines in the body:</p>
+          <pre>Product:
+Email used to buy:
+Order number (from your receipt):
+If you have no receipt, last four digits of your card (four digits only, never the full number):
+Purchase date (optional):
+What went wrong (optional, you can write "Prefer not to say"):
+Comment (optional):</pre>
+          <p>Never send your full card number. If we cannot find your purchase we may ask for a bank or card statement line that shows the charge. Black out everything else on it. Nothing is sent until you press send in your own email app. Your refund does not depend on the reason you give.</p>
+        </div>
+      </noscript>
+
+      <form id="rf" novalidate>
+        <fieldset id="s1">
+          <legend><b>01</b>What went wrong?</legend>
+          <p class="hint" id="s1hint">Pick one. It helps us improve. You can pick "Prefer not to say". Your answer never affects your refund.</p>
+          <div role="radiogroup" aria-describedby="s1hint s1err">
+            <label class="opt"><input type="radio" name="why" value="file" data-tip="1"><span>A file will not open or download</span></label>
+            <label class="opt"><input type="radio" name="why" value="howto" data-tip="1"><span>I could not work out how to use the prompts</span></label>
+            <label class="opt"><input type="radio" name="why" value="fit" data-tip="1"><span>The prompts do not fit my trade or business</span></label>
+            <label class="opt"><input type="radio" name="why" value="mistake"><span>I bought by mistake or bought twice</span></label>
+            <label class="opt"><input type="radio" name="why" value="other"><span>Something else</span></label>
+            <label class="opt"><input type="radio" name="why" value="none"><span>Prefer not to say</span></label>
+          </div>
+          <p class="err" id="s1err" role="alert" hidden>Please pick one choice, or "Prefer not to say".</p>
+        </fieldset>
+
+        <section id="tip" class="step" aria-labelledby="tiph" hidden>
+          <p class="step-h"><b>02</b>A quick fix, if it helps</p>
+          <div class="panel">
+            <h2 id="tiph" tabindex="-1">Before you go on</h2>
+            <div id="tiptext"></div>
+            <p>This is only a suggestion. Your refund does not depend on it.</p>
+            <div class="row">
+              <button type="button" class="btn btn-s" id="fixed">That fixed it, thanks</button>
+              <button type="button" class="btn btn-p" id="still">I still want my refund</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="details" class="step" aria-labelledby="dh" hidden>
+          <p class="step-h"><b>03</b>Your details</p>
+          <h2 class="q" id="dh" tabindex="-1">Tell us which purchase</h2>
+
+          <label class="f" for="email">Email you used to buy (required)</label>
+          <p class="hint" id="emailhint">The one on your Gumroad receipt.</p>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="emailhint emailerr" required>
+          <p class="err" id="emailerr" hidden>Please enter the email address you bought with, like name@example.com.</p>
+
+          <label class="f" for="product">Product (required)</label>
+          <select id="product" name="product" aria-describedby="producterr" required>
+            <option value="">Choose a product</option>
+            <optgroup label="Single packs (50 prompts)">
+              <option>50 AI Prompts for Roofers</option>
+              <option>50 AI Prompts for Plumbers</option>
+              <option>50 AI Prompts for Electricians</option>
+              <option>50 AI Prompts for HVAC Technicians</option>
+              <option>50 AI Prompts for General Contractors</option>
+              <option>50 AI Prompts for Real Estate Agents</option>
+              <option>50 AI Prompts for Teachers</option>
+              <option>50 AI Prompts for Content Creators</option>
+              <option>50 AI Prompts for Small Business</option>
+            </optgroup>
+            <optgroup label="Trade bundles (250 prompts in 5 packs)">
+              <option>General Contractors AI Prompt Bundle</option>
+              <option>Electricians AI Prompt Bundle</option>
+              <option>HVAC AI Prompt Bundle</option>
+              <option>Plumbers AI Prompt Bundle</option>
+              <option>Roofers AI Prompt Bundle</option>
+            </optgroup>
+            <option>Other or bundle</option>
+          </select>
+          <p class="err" id="producterr" hidden>Please choose the product. If you are not sure, choose "Other or bundle".</p>
+
+          <label class="f" for="order">Order number from your receipt</label>
+          <p class="hint" id="orderhint">If you have it. It is on your Gumroad receipt email.</p>
+          <input type="text" id="order" name="order" autocomplete="off" maxlength="60" aria-describedby="orderhint ordererr">
+          <p class="err" id="ordererr" hidden>Please give your order number. If you have no receipt, give the last four digits of your card below instead.</p>
+
+          <label class="f" for="card">No receipt? Last four digits of the card you used</label>
+          <p class="hint" id="cardhint">Exactly four digits, for example 4242.</p>
+          <div class="warn" id="cardwarn"><strong>Never send your full card number.</strong> Four digits only, in this box. We do not need more to find your purchase.</div>
+          <input type="text" id="card" name="card" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" aria-describedby="cardhint cardwarn carderr">
+          <p class="err" id="carderr" hidden>Exactly four digits, numbers only. Please never type the full card number.</p>
+
+          <label class="f" for="date">Purchase date (optional)</label>
+          <input type="date" id="date" name="date">
+
+          <label class="f" for="comment">Comment (optional)</label>
+          <p class="hint" id="commenthint">Anything you want us to know. Please do not put card numbers here.</p>
+          <textarea id="comment" name="comment" maxlength="600" aria-describedby="commenthint commenterr"></textarea>
+          <p class="err" id="commenterr" hidden>That looks like a long card number. Please take it out of the comment. We never need more than the last four digits.</p>
+        </section>
+
+        <section id="send" class="step" aria-labelledby="sh" hidden>
+          <p class="step-h"><b>04</b>Send</p>
+          <h2 class="q" id="sh">Open your email app and press send</h2>
+          <p class="hint">The button writes your request into your own email app. Nothing is sent until you press send there.</p>
+          <p class="err" id="formerr" role="alert" hidden>Some answers need fixing. They are marked above.</p>
+          <div class="row"><button type="submit" class="btn btn-p" id="go">Open my email app</button></div>
+        </section>
+      </form>
+
+      <section id="fixedmsg" class="panel" aria-labelledby="fh" hidden>
+        <h2 id="fh" tabindex="-1">Glad that helped</h2>
+        <p>No email was written and nothing was sent. If it comes back, you can still ask for a refund within 30 days of purchase.</p>
+        <p><a href="refund-request.html">Start a request</a> &middot; <a href="index.html">Back to Home</a></p>
+      </section>
+
+      <section id="result" class="panel" aria-labelledby="rh" hidden>
+        <h2 id="rh" tabindex="-1">Your request is written</h2>
+        <p>Your email app should open with this request ready. <strong>Nothing has been sent.</strong> Press send in your email app.</p>
+        <p>If nothing opened, copy the text below and the address, and paste them into a new email.</p>
+        <p>To: <span class="addr" id="addrshow"></span> <button type="button" class="btn btn-s" id="copyaddr">Copy address</button></p>
+        <label class="f" for="subjectshow">Subject</label>
+        <input type="text" id="subjectshow" readonly>
+        <label class="f" for="outtext">Message</label>
+        <textarea id="outtext" class="out" readonly></textarea>
+        <div class="row">
+          <button type="button" class="btn btn-s" id="copytext">Copy message</button>
+          <a class="btn btn-p" id="mailagain" href="#">Open my email app again</a>
+          <button type="button" class="btn btn-s" id="edit">Change my answers</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <p class="note">If a pack does not open or you need help, use the <a href="contact.html">Contact page</a>. Refund requests go through this form.</p>
+    </div>
+
+    <aside aria-label="Key facts">
+      <dl class="spec">
+        <div><dt>Time limit</dt><dd>30 days. It runs to the end of the 30th day after the day you bought, in any time zone.</dd></div>
+        <div><dt>What you get back</dt><dd>The full price you paid.</dd></div>
+        <div><dt>Do I have to say why?</dt><dd>No. Pick "Prefer not to say". Your answer never affects your refund.</dd></div>
+        <div><dt>What you need</dt><dd>Your order number from the receipt. No receipt: the email you bought with and the last four digits of your card.</dd></div>
+        <div><dt>What is sent</dt><dd>Nothing, until you press send in your own email app.</dd></div>
+        <div><dt>Privacy</dt><dd>This page stores nothing and sets no cookies. See the <a href="privacy.html">Privacy Policy</a>.</dd></div>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <p>Trades Pro Tools: Expert Resources for Trade Professionals</p>
+  <p>
+    <a href="index.html">Home</a> &middot;
+    <a href="about.html">About</a> &middot;
+    <a href="privacy.html">Privacy Policy</a> &middot;
+    <a href="terms.html">Terms of Service</a> &middot;
+    <a href="refund-policy.html">Refund Policy</a> &middot;
+    <a href="refund-request.html">Refund Request</a>
+  </p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;color:rgba(255,255,255,0.5);">&copy; 2026 Trades Pro Tools. All rights reserved.</p>
+</footer>
+<p class="legal-note">Written with AI assistance. <a href="/privacy.html" style="color:inherit;">Privacy Policy</a> | <a href="/contact.html" style="color:inherit;">Contact</a></p>
+
+<script>
+(function () {
+  var ADDR = 'gogopaschalgadget@gmail.com';
+  var REASONS = {
+    file: 'A file will not open or download',
+    howto: 'I could not work out how to use the prompts',
+    fit: 'The prompts do not fit my trade or business',
+    mistake: 'I bought by mistake or bought twice',
+    other: 'Something else',
+    none: 'Prefer not to say'
+  };
+  var TIPS = {
+    file: '<p>Your files are delivered by Gumroad. Open the download link in your receipt email again, or try another browser or a computer. If the receipt did not arrive, check your spam folder.</p>',
+    howto: '<p>Each prompt is written for your trade. Copy one into ChatGPT, Claude or any AI tool, fill in your details, and send it. Try one on a real estimate or customer message first.</p>',
+    fit: '<p>Each pack is written for one line of work, so another pack may fit you better. You can <a href="prompts/" target="_blank" rel="noopener">see all the packs (opens in a new tab)</a>, or ask us on the <a href="contact.html" target="_blank" rel="noopener">Contact page (opens in a new tab)</a>.</p>'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('rf'), tipShown = false;
+  $('addrshow').textContent = ADDR;
+
+  function show(el, on) { el.hidden = !on; }
+  function setErr(inputId, errId, msg) {
+    var inp = $(inputId), er = $(errId);
+    if (msg) { er.hidden = false; if (typeof msg === 'string') er.textContent = msg; if (inp) inp.setAttribute('aria-invalid', 'true'); }
+    else { er.hidden = true; if (inp) inp.removeAttribute('aria-invalid'); }
+  }
+  function chosen() {
+    var r = form.querySelector('input[name=why]:checked');
+    return r ? r : null;
+  }
+  function focusEl(el) { if (el) { el.focus(); if (el.scrollIntoView) el.scrollIntoView({ block: 'center' }); } }
+
+  function afterReason() {
+    var r = chosen();
+    if (!r) return;
+    $('s1err').hidden = true;
+    show($('fixedmsg'), false); show($('result'), false); show(form, true);
+    if (r.getAttribute('data-tip') === '1' && !tipShown) {
+      tipShown = true;
+      $('tiptext').innerHTML = TIPS[r.value];
+      show($('tip'), true); show($('details'), false); show($('send'), false);
+      focusEl($('tiph'));
+    } else if (!$('tip').hidden && r.getAttribute('data-tip') === '1') {
+      $('tiptext').innerHTML = TIPS[r.value];
+    } else {
+      show($('tip'), false); show($('details'), true); show($('send'), true);
+    }
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name=why]'), function (r) {
+    r.addEventListener('change', afterReason);
+  });
+  $('still').addEventListener('click', function () {
+    show($('tip'), false); show($('details'), true); show($('send'), true);
+    focusEl($('dh'));
+  });
+  $('fixed').addEventListener('click', function () {
+    show(form, false); show($('fixedmsg'), true);
+    focusEl($('fh'));
+  });
+
+  function build() {
+    var r = chosen();
+    var product = $('product').value;
+    var order = $('order').value.trim();
+    var card = $('card').value.trim();
+    var date = $('date').value;
+    var comment = $('comment').value.trim();
+    var lines = [
+      'Refund request',
+      '',
+      'Product: ' + product,
+      'Email used to buy: ' + $('email').value.trim(),
+      'Order number: ' + (order || 'Not given'),
+      'Last four digits of card: ' + (card || 'Not given'),
+      'Purchase date: ' + (date || 'Not given'),
+      'Reason: ' + REASONS[r.value],
+      'Comment: ' + (comment || 'None'),
+      '',
+      'Sent from the refund request form.'
+    ];
+    return { subject: 'Refund request: ' + product, body: lines.join('\n') };
+  }
+  function mailto(m) {
+    return 'mailto:' + ADDR + '?subject=' + encodeURIComponent(m.subject) +
+      '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+  }
+  function validate() {
+    var ok = true, first = null;
+    function bad(el) { ok = false; if (!first) first = el; }
+    if (!chosen()) { $('s1err').hidden = false; bad(form.querySelector('input[name=why]')); } else { $('s1err').hidden = true; }
+    var email = $('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'emailerr', true); bad($('email')); } else { setErr('email', 'emailerr', false); }
+    if (!$('product').value) { setErr('product', 'producterr', true); bad($('product')); } else { setErr('product', 'producterr', false); }
+    var order = $('order').value.trim(), card = $('card').value.trim();
+    if (card && !/^[0-9]{4}$/.test(card)) { setErr('card', 'carderr', 'Exactly four digits, numbers only. Please never type the full card number.'); bad($('card')); }
+    else if (!order && !card) { setErr('card', 'carderr', false); setErr('order', 'ordererr', true); bad($('order')); }
+    else { setErr('card', 'carderr', false); setErr('order', 'ordererr', false); }
+    if (card && /^[0-9]{4}$/.test(card)) setErr('order', 'ordererr', false);
+    var cm = $('comment').value;
+    if (/(?:\d[ -]?){13,}/.test(cm) || /(?:\d[ -]?){13,}/.test($('order').value)) { setErr('comment', 'commenterr', true); bad($('comment')); } else { setErr('comment', 'commenterr', false); }
+    $('formerr').hidden = ok;
+    if (!ok && first) focusEl(first);
+    return ok;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var m = build(), href = mailto(m);
+    $('subjectshow').value = m.subject;
+    $('outtext').value = m.body;
+    $('mailagain').setAttribute('href', href);
+    show(form, false); show($('result'), true);
+    $('status').textContent = '';
+    focusEl($('rh'));
+    window.location.href = href;
+  });
+  function copy(text, okMsg) {
+    var done = function () { $('status').textContent = okMsg; };
+    var fallback = function () {
+      var t = document.createElement('textarea');
+      t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.top = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? done() : ($('status').textContent = 'Copy did not work. Select the text and copy it by hand.'); }
+      catch (x) { $('status').textContent = 'Copy did not work. Select the text and copy it by hand.'; }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  }
+  $('copytext').addEventListener('click', function () { copy('Subject: ' + $('subjectshow').value + '\n\n' + $('outtext').value, 'Subject and message copied.'); });
+  $('copyaddr').addEventListener('click', function () { copy(ADDR, 'Address copied.'); });
+  $('edit').addEventListener('click', function () {
+    show($('result'), false); show(form, true); show($('details'), true); show($('send'), true); show($('tip'), false);
+    focusEl($('dh'));
+  });
+})();
+</script>
+</body>
+</html>
