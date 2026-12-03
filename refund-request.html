@@ -38,6 +38,8 @@ legend b,.step-h b{font-family:ui-monospace,Consolas,"SF Mono",Menlo,monospace;f
 .q{font-size:1.15rem;font-weight:700;color:var(--navy);margin:.2rem 0 .7rem;}
 .opt{display:flex;gap:.75rem;align-items:flex-start;border:1px solid var(--line);background:var(--soft);padding:.75rem .9rem;margin-bottom:-1px;cursor:pointer;min-height:48px;}
 .opt:hover{background:#fff7f0;}
+.opt.solo{margin-top:1rem;margin-bottom:.35rem;}
+#tipnote:empty{min-height:0;}
 .opt input{margin-top:.35rem;width:1.1rem;height:1.1rem;flex:0 0 auto;accent-color:var(--navy2);}
 .opt span{color:var(--ink);font-weight:500;}
 label.f{display:block;font-weight:700;color:var(--navy);margin:1rem 0 .25rem;font-size:.95rem;}
@@ -102,17 +104,18 @@ footer p+p{margin-top:.5rem;}
 Email used to buy:
 Order number (from your receipt):
 If you have no receipt, last four digits of your card (four digits only, never the full number):
+If you have neither, write "I have neither":
 Purchase date (optional):
-What went wrong (optional, you can write "Prefer not to say"):
+What went wrong (required, pick one: A file will not open or download / I could not work out how to use the prompts / The prompts do not fit my trade or business / I bought by mistake or bought twice / Something else / Prefer not to say):
 Comment (optional):</pre>
-          <p>Never send your full card number. If we cannot find your purchase we may ask for a bank or card statement line that shows the charge. Black out everything else on it. Nothing is sent until you press send in your own email app. Your refund does not depend on the reason you give.</p>
+          <p>Never send your full card number. If you have neither an order number nor card digits, write "I have neither" on that line. If we cannot find your purchase, or you have neither, we may ask for a bank or card statement line that shows the charge before we process the refund. Black out everything else on it. Nothing is sent until you press send in your own email app. Your refund does not depend on the reason you give.</p>
         </div>
       </noscript>
 
       <form id="rf" novalidate>
         <fieldset id="s1">
           <legend><b>01</b>What went wrong?</legend>
-          <p class="hint" id="s1hint">Pick one. It helps us improve. You can pick "Prefer not to say". Your answer never affects your refund.</p>
+          <p class="hint" id="s1hint">Pick one (required). It helps us improve. "Prefer not to say" is one of the choices. Your answer never affects your refund.</p>
           <div role="radiogroup" aria-describedby="s1hint s1err">
             <label class="opt"><input type="radio" name="why" value="file" data-tip="1"><span>A file will not open or download</span></label>
             <label class="opt"><input type="radio" name="why" value="howto" data-tip="1"><span>I could not work out how to use the prompts</span></label>
@@ -122,6 +125,7 @@ Comment (optional):</pre>
             <label class="opt"><input type="radio" name="why" value="none"><span>Prefer not to say</span></label>
           </div>
           <p class="err" id="s1err" role="alert" hidden>Please pick one choice, or "Prefer not to say".</p>
+          <p class="status" id="tipnote" role="status" aria-live="polite"></p>
         </fieldset>
 
         <section id="tip" class="step" aria-labelledby="tiph" hidden>
@@ -174,13 +178,16 @@ Comment (optional):</pre>
           <label class="f" for="order">Order number from your receipt</label>
           <p class="hint" id="orderhint">If you have it. It is on your Gumroad receipt email.</p>
           <input type="text" id="order" name="order" autocomplete="off" maxlength="60" aria-describedby="orderhint ordererr">
-          <p class="err" id="ordererr" hidden>Please give your order number. If you have no receipt, give the last four digits of your card below instead.</p>
+          <p class="err" id="ordererr" hidden>Please give your order number, or the last four digits of your card below. If you have neither, tick "I have neither". We may then ask you for a bank or card statement line that shows the charge before we process the refund.</p>
 
           <label class="f" for="card">No receipt? Last four digits of the card you used</label>
           <p class="hint" id="cardhint">Exactly four digits, for example 4242.</p>
           <div class="warn" id="cardwarn"><strong>Never send your full card number.</strong> Four digits only, in this box. We do not need more to find your purchase.</div>
-          <input type="text" id="card" name="card" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" aria-describedby="cardhint cardwarn carderr">
+          <input type="text" id="card" name="card" inputmode="numeric" autocomplete="off" aria-describedby="cardhint cardwarn carderr">
           <p class="err" id="carderr" hidden>Exactly four digits, numbers only. Please never type the full card number.</p>
+
+          <label class="opt solo" for="neither"><input type="checkbox" id="neither" name="neither" aria-describedby="neitherhint"><span>I have neither an order number nor card digits</span></label>
+          <p class="hint" id="neitherhint">If you tick this, we may ask you for a bank or card statement line that shows the charge before we process the refund. Black out everything else on it.</p>
 
           <label class="f" for="date">Purchase date (optional)</label>
           <input type="date" id="date" name="date">
@@ -228,10 +235,10 @@ Comment (optional):</pre>
 
     <aside aria-label="Key facts">
       <dl class="spec">
-        <div><dt>Time limit</dt><dd>30 days. It runs to the end of the 30th day after the day you bought, in any time zone.</dd></div>
+        <div><dt>Time limit</dt><dd>30 days. It runs to the end of the 30th day after the day you bought. Your request counts if it is still the 30th day where you are when you ask. Example: you bought at any time on March 1, and you ask by the end of March 31 where you are.</dd></div>
         <div><dt>What you get back</dt><dd>The full price you paid.</dd></div>
-        <div><dt>Do I have to say why?</dt><dd>No. Pick "Prefer not to say". Your answer never affects your refund.</dd></div>
-        <div><dt>What you need</dt><dd>Your order number from the receipt. No receipt: the email you bought with and the last four digits of your card.</dd></div>
+        <div><dt>Do I have to say why?</dt><dd>No. The form asks you to pick one choice, and "Prefer not to say" is one of them. Your answer never affects your refund.</dd></div>
+        <div><dt>What you need</dt><dd>Your order number from the receipt. No receipt: the email you bought with and the last four digits of your card. If you have neither, tick "I have neither"; we may ask you for a bank or card statement line that shows the charge before we process the refund.</dd></div>
         <div><dt>What is sent</dt><dd>Nothing, until you press send in your own email app.</dd></div>
         <div><dt>Privacy</dt><dd>This page stores nothing and sets no cookies. See the <a href="privacy.html">Privacy Policy</a>.</dd></div>
       </dl>
@@ -272,6 +279,18 @@ Comment (optional):</pre>
   var $ = function (id) { return document.getElementById(id); };
   var form = $('rf'), tipShown = false;
   $('addrshow').textContent = ADDR;
+  var ORDER_MSG = $('ordererr').textContent;
+  // A pasted card number: 13 to 19 digits that pass the card check digit test (Luhn).
+  function looksLikeCard(d) {
+    if (!/^[0-9]{13,19}$/.test(d)) return false;
+    var sum = 0, dbl = false;
+    for (var i = d.length - 1; i >= 0; i--) {
+      var n = d.charCodeAt(i) - 48;
+      if (dbl) { n *= 2; if (n > 9) n -= 9; }
+      sum += n; dbl = !dbl;
+    }
+    return sum % 10 === 0;
+  }
 
   function show(el, on) { el.hidden = !on; }
   function setErr(inputId, errId, msg) {
@@ -290,14 +309,16 @@ Comment (optional):</pre>
     if (!r) return;
     $('s1err').hidden = true;
     show($('fixedmsg'), false); show($('result'), false); show(form, true);
-    if (r.getAttribute('data-tip') === '1' && !tipShown) {
+    var isTip = r.getAttribute('data-tip') === '1';
+    if (isTip && !tipShown) {
       tipShown = true;
       $('tiptext').innerHTML = TIPS[r.value];
       show($('tip'), true); show($('details'), false); show($('send'), false);
-      focusEl($('tiph'));
-    } else if (!$('tip').hidden && r.getAttribute('data-tip') === '1') {
-      $('tiptext').innerHTML = TIPS[r.value];
+      $('tipnote').textContent = 'A quick fix is shown below. You can skip it.';
+    } else if (isTip && !$('tip').hidden) {
+      return;
     } else {
+      $('tipnote').textContent = '';
       show($('tip'), false); show($('details'), true); show($('send'), true);
     }
   }
@@ -305,6 +326,7 @@ Comment (optional):</pre>
     r.addEventListener('change', afterReason);
   });
   $('still').addEventListener('click', function () {
+    $('tipnote').textContent = '';
     show($('tip'), false); show($('details'), true); show($('send'), true);
     focusEl($('dh'));
   });
@@ -320,19 +342,23 @@ Comment (optional):</pre>
     var card = $('card').value.trim();
     var date = $('date').value;
     var comment = $('comment').value.trim();
+    var neither = $('neither').checked && !order && !card;
     var lines = [
       'Refund request',
       '',
       'Product: ' + product,
       'Email used to buy: ' + $('email').value.trim(),
       'Order number: ' + (order || 'Not given'),
-      'Last four digits of card: ' + (card || 'Not given'),
+      'Last four digits of card: ' + (card || 'Not given')
+    ];
+    if (neither) lines.push('I have no order number and no card digits. I understand you may ask me for a bank or card statement line that shows the charge before the refund is processed.');
+    lines = lines.concat([
       'Purchase date: ' + (date || 'Not given'),
       'Reason: ' + REASONS[r.value],
       'Comment: ' + (comment || 'None'),
       '',
       'Sent from the refund request form.'
-    ];
+    ]);
     return { subject: 'Refund request: ' + product, body: lines.join('\n') };
   }
   function mailto(m) {
@@ -346,13 +372,22 @@ Comment (optional):</pre>
     var email = $('email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'emailerr', true); bad($('email')); } else { setErr('email', 'emailerr', false); }
     if (!$('product').value) { setErr('product', 'producterr', true); bad($('product')); } else { setErr('product', 'producterr', false); }
-    var order = $('order').value.trim(), card = $('card').value.trim();
-    if (card && !/^[0-9]{4}$/.test(card)) { setErr('card', 'carderr', 'Exactly four digits, numbers only. Please never type the full card number.'); bad($('card')); }
-    else if (!order && !card) { setErr('card', 'carderr', false); setErr('order', 'ordererr', true); bad($('order')); }
-    else { setErr('card', 'carderr', false); setErr('order', 'ordererr', false); }
-    if (card && /^[0-9]{4}$/.test(card)) setErr('order', 'ordererr', false);
+    var order = $('order').value.trim(), card = $('card').value.trim(), neither = $('neither').checked;
+    var cardDigits = card.replace(/[\s-]/g, '');
+    if (card && !/^[0-9]{4}$/.test(card)) {
+      var longCard = /^[0-9]{5,}$/.test(cardDigits);
+      setErr('card', 'carderr', longCard ? 'That is more than four digits. Please never type your full card number. Type only the last four digits, or leave this box empty.' : 'Exactly four digits, numbers only. Please never type the full card number.');
+      bad($('card'));
+    } else { setErr('card', 'carderr', false); }
+    var orderDigits = order.replace(/[\s-]/g, '');
+    if (looksLikeCard(orderDigits)) {
+      setErr('order', 'ordererr', 'That looks like a card number, not an order number. Please never type your card number. Give the order number from your receipt, or leave this box empty.');
+      bad($('order'));
+    } else if (!order && !card && !neither) {
+      setErr('order', 'ordererr', ORDER_MSG); bad($('order'));
+    } else { setErr('order', 'ordererr', false); }
     var cm = $('comment').value;
-    if (/(?:\d[ -]?){13,}/.test(cm) || /(?:\d[ -]?){13,}/.test($('order').value)) { setErr('comment', 'commenterr', true); bad($('comment')); } else { setErr('comment', 'commenterr', false); }
+    if (/(?:\d[ -]?){13,}/.test(cm)) { setErr('comment', 'commenterr', true); bad($('comment')); } else { setErr('comment', 'commenterr', false); }
     $('formerr').hidden = ok;
     if (!ok && first) focusEl(first);
     return ok;
