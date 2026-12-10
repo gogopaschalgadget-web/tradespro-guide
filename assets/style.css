@@ -362,7 +362,7 @@ nav a:hover {
     margin-bottom: 0.5rem;
 }
 
-.product-link {
+.rec-link {
     display: inline-block;
     color: var(--primary-color);
     text-decoration: underline;
@@ -370,7 +370,7 @@ nav a:hover {
     margin-bottom: 0.5rem;
 }
 
-.product-link:hover {
+.rec-link:hover {
     color: var(--secondary-color);
 }
 
