@@ -584,3 +584,7 @@ img[loading="lazy"] {
         max-width: 100%;
     }
 }
+
+div[style*="#fff3e0"] > p > a[href="/refund-policy.html"] {
+    color: var(--primary-color) !important;
+}
