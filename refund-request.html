@@ -298,6 +298,9 @@ Comment (optional):</pre>
     fit: '<p>Each pack is written for one line of work, so another pack may fit you better. You can <a href="prompts/" target="_blank" rel="noopener">see all the packs (opens in a new tab)</a>, or ask us on the <a href="contact.html" target="_blank" rel="noopener">Contact page (opens in a new tab)</a>.</p>'
   };
   var $ = function (id) { return document.getElementById(id); };
+  var LONGNUM;
+  try { LONGNUM = new RegExp('\\p{Nd}(?:[\\s\\x1c-\\x1f\\x85\\u00ad\\u200b-\\u200f\\u2060\\ufeff.\\-\\u2010-\\u2015\\u2212]*\\p{Nd}){12,}', 'u'); }
+  catch (x) { LONGNUM = /(?:\d[ -]?){13,}/; }
   var form = $('rf'), tipShown = false;
   $('addrshow').textContent = ADDR;
   var ORDER_MSG = $('ordererr').textContent;
@@ -416,7 +419,7 @@ Comment (optional):</pre>
       setErr('order', 'ordererr', ORDER_MSG); bad($('order'));
     } else { setErr('order', 'ordererr', false); }
     var cm = $('comment').value;
-    if (/\p{Nd}(?:[\s\x1c-\x1f\x85\u00ad\u200b-\u200f\u2060\ufeff.\-\u2010-\u2015\u2212]*\p{Nd}){12,}/u.test(cm)) { setErr('comment', 'commenterr', true); bad($('comment')); } else { setErr('comment', 'commenterr', false); }
+    if (LONGNUM.test(cm)) { setErr('comment', 'commenterr', true); bad($('comment')); } else { setErr('comment', 'commenterr', false); }
     $('formerr').hidden = ok;
     if (!ok && first) focusEl(first);
     return ok;
