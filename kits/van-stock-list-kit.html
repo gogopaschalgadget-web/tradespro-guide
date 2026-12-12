@@ -131,6 +131,31 @@ img {max-width: 100%; display: block;}
 .vk-steps li::before{content:counter(s);position:absolute;left:0;top:.7rem;width:1.6rem;height:1.6rem;border:1px solid #0f1b2d;color:#0f1b2d;font-weight:700;font-size:.85rem;text-align:center;line-height:1.5rem}
 @media (max-width:768px){.vk-two{grid-template-columns:1fr}}
 </style>
+<style>/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) a.nav-cta{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) nav.pb-crumb{font-size:16px}
+html:not(#p) nav.pb-crumb>a{font-size:16px}
+html:not(#p) dd{font-size:16px}
+html:not(#p) div.pb-cover>ol>li{font-size:16px}
+html:not(#p) div.hero-inner>div>a{font-size:16px;padding-top:14px;padding-bottom:14px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(2)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(3)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(4)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(5)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(6)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(7)>td:nth-child(1){font-size:16px}
+html:not(#p) body>section:nth-child(4)>div:nth-child(1)>table:nth-child(4)>tbody:nth-child(1)>tr:nth-child(8)>td:nth-child(1){font-size:16px}
+html:not(#p) p.vk-cap{font-size:16px}
+html:not(#p) ul>li{font-size:16px}
+html:not(#p) div.vk-note{font-size:16px}
+html:not(#p) div.guarantee-banner>p>a{font-size:16px}
+html:not(#p) a.nav-logo{min-height:44px;box-sizing:border-box}
+html:not(#p) p>a{padding-top:13px;padding-bottom:13px}
+html:not(#p) div.footer-links>a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) p.legal-note>a{padding-top:14px;padding-bottom:14px}
+}
+</style>
 </head>
 <body>
 
