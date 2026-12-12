@@ -171,31 +171,51 @@ Comment (optional):</pre>
           <select id="product" name="product" aria-describedby="producterr" required>
             <option value="">Choose a product</option>
             <optgroup label="Single packs (50 prompts)">
-              <option>50 AI Prompts for Roofers</option>
-              <option>50 AI Prompts for Plumbers</option>
-              <option>50 AI Prompts for Electricians</option>
-              <option>50 AI Prompts for HVAC Technicians</option>
-              <option>50 AI Prompts for General Contractors</option>
-              <option>50 AI Prompts for Real Estate Agents</option>
-              <option>50 AI Prompts for Teachers</option>
-              <option>50 AI Prompts for Content Creators</option>
-              <option>50 AI Prompts for Small Business</option>
+              <option>50 Sales Prompts for Plumbers</option>
+              <option>50 Review Request Prompts for Plumbers</option>
+              <option>50 Estimate Prompts for Plumbers</option>
+              <option>50 Customer Follow-Up Prompts for Plumbers</option>
+              <option>50 ChatGPT Prompts for Plumbers</option>
+              <option>50 Sales Prompts for Roofers</option>
+              <option>50 Review Request Prompts for Roofers</option>
+              <option>50 Estimate Prompts for Roofers</option>
+              <option>50 Customer Follow-Up Prompts for Roofers</option>
+              <option>50 ChatGPT Prompts for Roofers</option>
+              <option>50 Sales Prompts for HVAC Companies</option>
+              <option>50 Review Request Prompts for HVAC Companies</option>
+              <option>50 Dispatch Prompts for HVAC Companies</option>
+              <option>50 Customer Follow-Up Prompts for HVAC Companies</option>
+              <option>50 ChatGPT Prompts for HVAC Companies</option>
+              <option>50 Sales Prompts for Electricians</option>
+              <option>50 Review Request Prompts for Electricians</option>
+              <option>50 Estimate Prompts for Electricians</option>
+              <option>50 Customer Follow-Up Prompts for Electricians</option>
+              <option>50 ChatGPT Prompts for Electricians</option>
+              <option>50 Sales Prompts for Contractors</option>
+              <option>50 Review Request Prompts for Contractors</option>
+              <option>50 Estimate Prompts for Contractors</option>
+              <option>50 Customer Follow-Up Prompts for Contractors</option>
+              <option>50 ChatGPT Prompts for Contractors</option>
+              <option>50 ChatGPT Prompts for Content Creators</option>
+              <option>50 ChatGPT Prompts for Teachers</option>
+              <option>50 ChatGPT Prompts for Small Business Owners</option>
+              <option>50 ChatGPT Prompts for Realtors</option>
             </optgroup>
             <optgroup label="Trade bundles (250 prompts in 5 packs)">
-              <option>General Contractors AI Prompt Bundle</option>
-              <option>Electricians AI Prompt Bundle</option>
-              <option>HVAC AI Prompt Bundle</option>
-              <option>Plumbers AI Prompt Bundle</option>
-              <option>Roofers AI Prompt Bundle</option>
+              <option>General Contractors AI Prompt Bundle - 250 ChatGPT Prompts for General Contractors</option>
+              <option>Electricians AI Prompt Bundle - 250 ChatGPT Prompts for Electricians</option>
+              <option>HVAC AI Prompt Bundle - 250 ChatGPT Prompts for HVAC</option>
+              <option>Plumbers AI Prompt Bundle - 250 ChatGPT Prompts for Plumbers</option>
+              <option>Roofers AI Prompt Bundle - 250 ChatGPT Prompts for Roofers</option>
             </optgroup>
             <option>Other or bundle</option>
           </select>
           <p class="err" id="producterr" hidden>Please choose the product. If you are not sure, choose "Other or bundle".</p>
 
-          <label class="f" for="order">Order number from your receipt</label>
-          <p class="hint" id="orderhint">If you have it. It is on your Gumroad receipt email.</p>
+          <label class="f" for="order">Order ID from your receipt</label>
+          <p class="hint" id="orderhint">If you have it. In your Gumroad receipt email it is the line that starts "Order ID:".</p>
           <input type="text" id="order" name="order" autocomplete="off" aria-describedby="orderhint ordererr">
-          <p class="err" id="ordererr" hidden>Please give your order number, or the last four digits of your card below. If you have neither, tick "I have neither". We may then ask you for a bank or card statement line that shows the charge before we process the refund.</p>
+          <p class="err" id="ordererr" hidden>Please give your Order ID, or the last four digits of your card below. If you have neither, tick "I have neither". We may then ask you for a bank or card statement line that shows the charge before we process the refund.</p>
 
           <label class="f" for="card">No receipt? Last four digits of the card you used</label>
           <p class="hint" id="cardhint">Exactly four digits, for example 4242.</p>
@@ -259,7 +279,7 @@ Comment (optional):</pre>
         <div><dt>Time limit</dt><dd>30 days. It runs to the end of the 30th day after the day you bought. Your request counts if it is still the 30th day where you are when you ask. Example: you bought at any time on March 1, and you ask by the end of March 31 where you are.</dd></div>
         <div><dt>What you get back</dt><dd>The full price you paid.</dd></div>
         <div><dt>Do I have to say why?</dt><dd>You pick one choice, and "Prefer not to say" is one of them. Your choice never affects your refund.</dd></div>
-        <div><dt>What you need</dt><dd>Your order number from the receipt. No receipt: the email you bought with and the last four digits of your card. If you have neither, tick "I have neither"; we may ask you for a bank or card statement line that shows the charge before we process the refund.</dd></div>
+        <div><dt>What you need</dt><dd>Your Order ID from the receipt. No receipt: the email you bought with and the last four digits of your card. If you have neither, tick "I have neither"; we may ask you for a bank or card statement line that shows the charge before we process the refund.</dd></div>
         <div><dt>What is sent</dt><dd>Nothing, until you press send in your own email app.</dd></div>
         <div><dt>Privacy</dt><dd>This page stores nothing and sets no cookies. See the <a href="privacy.html">Privacy Policy</a>.</dd></div>
       </dl>
@@ -410,10 +430,10 @@ Comment (optional):</pre>
     } else { setErr('card', 'carderr', false); }
     var orderDigits = order.replace(/[\s-]/g, '');
     if (looksLikeCard(orderDigits)) {
-      setErr('order', 'ordererr', 'That looks like a card number, not an order number. Please never type your card number. Give the order number from your receipt, or leave this box empty.');
+      setErr('order', 'ordererr', 'That looks like a card number, not an Order ID. Please never type your card number. Give the Order ID from your receipt, or leave this box empty.');
       bad($('order'));
     } else if (order.length > 60) {
-      setErr('order', 'ordererr', 'That is too long for an order number (60 characters at most). Please give only the order number from your receipt.');
+      setErr('order', 'ordererr', 'That is too long for an order number (60 characters at most). Please give only the Order ID from your receipt.');
       bad($('order'));
     } else if (!order && !card && !neither) {
       setErr('order', 'ordererr', ORDER_MSG); bad($('order'));
