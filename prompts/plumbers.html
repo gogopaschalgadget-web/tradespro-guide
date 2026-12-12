@@ -143,6 +143,20 @@ img {max-width: 100%; display: block;}
 .pb-band a[href="/refund-policy.html"],.guarantee-banner a[href="/refund-policy.html"]{padding:13px 0}
 }
 </style>
+<style>/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) a.nav-cta{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) div>span{font-size:16px}
+html:not(#p) div.prompt-text{font-size:16px}
+html:not(#p) body>section:nth-child(5)>div:nth-child(1)>div:nth-child(6)>p:nth-child(3){font-size:16px !important}
+html:not(#p) body>section:nth-child(5)>div:nth-child(1)>div:nth-child(7)>p:nth-child(2){font-size:16px !important}
+html:not(#p) p.ns-more{font-size:16px}
+html:not(#p) p.ns-more>a{font-size:16px;padding-top:13px;padding-bottom:13px}
+html:not(#p) a.nav-logo{min-height:44px;box-sizing:border-box}
+html:not(#p) div.footer-links>a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) p.legal-note>a{padding-top:14px;padding-bottom:14px}
+}
+</style>
 </head>
 <body>
 

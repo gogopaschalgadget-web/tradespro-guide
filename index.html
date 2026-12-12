@@ -21,6 +21,17 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/site.css">
+<style>/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) header.site-header>div.wrap>nav>a{font-size:16px}
+html:not(#p) a.card>p{font-size:16px}
+html:not(#p) p.links>a{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) p.small{font-size:16px}
+html:not(#p) a.brand{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) nav>a{min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) p.legal-note>a{padding-top:13px;padding-bottom:13px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

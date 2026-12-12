@@ -588,3 +588,88 @@ img[loading="lazy"] {
 div[style*="#fff3e0"] > p > a[href="/refund-policy.html"] {
     color: var(--primary-color) !important;
 }
+
+/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) nav>ul>li>a{font-size:16px}
+html:not(#p) span.author{font-size:16px}
+html:not(#p) span.date{font-size:16px}
+html:not(#p) span.read-time{font-size:16px}
+html:not(#p) div.article-content>p{font-size:16px}
+html:not(#p) div.article-content>ul>li{font-size:16px}
+html:not(#p) ol>li{font-size:16px}
+html:not(#p) div[class*="product-l"]s>h4{font-size:16px}
+html:not(#p) span.top-pick{font-size:16px}
+html:not(#p) a[class*="rec-l"]{font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+html:not(#p) a.ns-btn{font-size:16px}
+html:not(#p) p.ns-more{font-size:16px}
+html:not(#p) p.ns-more>a{font-size:16px;padding-top:15px;padding-bottom:15px}
+html:not(#p) a.logo{min-height:44px;box-sizing:border-box}
+html:not(#p) li>a{font-size:16px;padding-top:14px;padding-bottom:14px}
+html:not(#p) p.legal-note>a{padding-top:15px;padding-bottom:15px}
+html:not(#p) strong{font-size:16px}
+html:not(#p) blockquote{font-size:16px}
+html:not(#p) a.back-link{font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+html:not(#p) div.meta{font-size:16px}
+html:not(#p) div.blog-post>p{font-size:16px}
+html:not(#p) div.tip-box{font-size:16px}
+html:not(#p) div.warning-box{font-size:16px}
+html:not(#p) div.cta-section>p{font-size:16px}
+html:not(#p) div.cta-section>a{font-size:16px;padding-top:14px;padding-bottom:14px;min-height:44px;box-sizing:border-box}
+html:not(#p) div.blog-post>p>a{font-size:16px}
+html:not(#p) div>ul>li{font-size:16px}
+html:not(#p) p>a{padding-top:15px;padding-bottom:15px}
+html:not(#p) div.meta>a{font-size:16px;padding-top:15px;padding-bottom:15px}
+html:not(#p) th{font-size:16px}
+html:not(#p) td{font-size:16px}
+html:not(#p) div.cost-note{font-size:16px}
+html:not(#p) div.faq-item>p{font-size:16px}
+html:not(#p) div.product-name{font-size:16px}
+html:not(#p) div.product-price{font-size:16px}
+html:not(#p) div.product-box>p>a{font-size:16px}
+html:not(#p) div.cta-section>p>a{font-size:16px}
+html:not(#p) div.blog-post>ul>li{font-size:16px}
+html:not(#p) nav>a{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) span.meta-item{font-size:16px}
+html:not(#p) div.product-description{font-size:16px}
+html:not(#p) a[class*="product-l"]{font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+html:not(#p) div.tip-box>strong{font-size:16px}
+html:not(#p) div.warning-box>strong{font-size:16px}
+html:not(#p) div>a{padding-top:14px;padding-bottom:14px}
+html:not(#p) td.savings{font-size:16px}
+html:not(#p) td.warning{font-size:16px}
+html:not(#p) div.verdict-diy{font-size:16px}
+html:not(#p) div.verdict-pro{font-size:16px}
+html:not(#p) div.tip-box>a{font-size:16px;padding-top:14px;padding-bottom:14px}
+html:not(#p) td.moderate{font-size:16px}
+html:not(#p) td.expensive{font-size:16px}
+html:not(#p) ul.checklist>li{font-size:16px}
+html:not(#p) h4{font-size:16px}
+html:not(#p) p.rate{font-size:16px}
+html:not(#p) div.region-card>p{font-size:16px}
+html:not(#p) div.inline-cta-content>p{font-size:16px}
+html:not(#p) a.inline-cta-btn{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) td.rate-highlight{font-size:16px}
+html:not(#p) div.tip-box>ul>li{font-size:16px}
+html:not(#p) div.amazon-box>p{font-size:16px}
+html:not(#p) div.amazon-box>a{font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+html:not(#p) div.breadcrumb{font-size:16px}
+html:not(#p) div.breadcrumb>a{font-size:16px;padding-top:15px;padding-bottom:15px}
+html:not(#p) span{font-size:16px}
+html:not(#p) ol>li>a{font-size:16px}
+html:not(#p) section>p{font-size:16px}
+html:not(#p) section>h3{font-size:16px}
+html:not(#p) div.product-box>h4{font-size:16px}
+html:not(#p) div.product-box>p{font-size:16px}
+html:not(#p) div.checklist>h3{font-size:16px}
+html:not(#p) label{font-size:16px}
+html:not(#p) div.faq-item>h4{font-size:16px}
+html:not(#p) div.container>p{font-size:16px}
+html:not(#p) main>div>a{font-size:16px}
+html:not(#p) div>p>a{font-size:16px}
+html:not(#p) div.article-card-content>p{font-size:16px}
+html:not(#p) h3>a{padding-top:12px;padding-bottom:12px}
+html:not(#p) .ns-box>p:not(.ns-kicker),html:not(#p) p[style*="margin:0 0 16px;color:#444"]{font-size:16px}
+html:not(#p) div[style*="margin-top:1.25rem"],html:not(#p) p[style*="font-size: 0.9rem"],html:not(#p) p[style*="font-size: 0.95rem"],html:not(#p) p[style*="font-size: 0.85em"],html:not(#p) p[style*="opacity:0.7"],html:not(#p) h3[style*="font-size:1.1rem"]{font-size:16px !important}
+html:not(#p) table{display:block;overflow-x:auto;max-width:100%}
+}

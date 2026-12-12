@@ -177,6 +177,24 @@ footer{background:var(--navy);color:#fff;padding:3rem 1.5rem 1.5rem;}
 }
 </style>
     <link rel="canonical" href="https://tradesprotools.com/tools/index.html">
+<style>/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) span.hero-badge{font-size:16px}
+html:not(#p) div.hero-inner>p{font-size:16px}
+html:not(#p) div.label{font-size:16px}
+html:not(#p) div.breadcrumb-inner>a{font-size:16px;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+html:not(#p) body>div:nth-child(3)>div:nth-child(1)>span:nth-child(3){font-size:16px}
+html:not(#p) div.count{font-size:16px}
+html:not(#p) div.tool-card-body>p{font-size:16px}
+html:not(#p) span.tag{font-size:16px}
+html:not(#p) span.btn-browse{font-size:16px}
+html:not(#p) p.ns-more{font-size:16px}
+html:not(#p) p.ns-more>a{font-size:16px;padding-top:13px;padding-bottom:13px}
+html:not(#p) a.nav-logo{min-height:44px;box-sizing:border-box}
+html:not(#p) div.footer-col>ul>li>a{padding-top:14px;padding-bottom:14px}
+html:not(#p) p.legal-note>a{padding-top:14px;padding-bottom:14px}
+}
+</style>
 </head>
 <body>
 

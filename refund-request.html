@@ -78,6 +78,22 @@ footer p+p{margin-top:.5rem;}
   .btn{width:100%;}
 }
 </style>
+<style>/* phone sizes: reading text at least 16px and tap targets at least 44px under 480px. Small uppercase labels and footer legal text are left as they are. "html:not(#p)" only raises the weight of the selector. */
+@media (max-width:479px){
+html:not(#p) a.back-link{font-size:16px}
+html:not(#p) nav.crumb{font-size:16px}
+html:not(#p) nav.crumb>a{font-size:16px}
+html:not(#p) fieldset>p.hint{font-size:16px}
+html:not(#p) p.note{font-size:16px}
+html:not(#p) p.note>a{font-size:16px;padding-top:13px;padding-bottom:13px}
+html:not(#p) dd{font-size:16px}
+html:not(#p) dd>a{font-size:16px;padding-top:13px;padding-bottom:13px}
+html:not(#p) a.nav-logo{min-height:44px;box-sizing:border-box}
+html:not(#p) p.lead>a{padding-top:12px;padding-bottom:12px}
+html:not(#p) footer>p>a{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}
+html:not(#p) p.legal-note>a{padding-top:14px;padding-bottom:14px}
+}
+</style>
 </head>
 <body>
 <nav class="nav" aria-label="Site">
