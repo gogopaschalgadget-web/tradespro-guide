@@ -207,7 +207,7 @@ Comment (optional):</pre>
           <p class="hint" id="neitherhint">If you tick this, we may ask you for a bank or card statement line that shows the charge before we process the refund. Black out everything else on it.</p>
 
           <label class="f" for="date">Purchase date (optional)</label>
-          <input type="date" id="date" name="date">
+          <input type="date" id="date" name="date" min="2020-01-01" max="2099-12-31">
 
           <label class="f" for="state">Your state (optional)</label>
           <p class="hint" id="statehint">We keep it only with the reason you pick, to improve our products. Leave it as it is if you prefer not to say.</p>
@@ -360,8 +360,10 @@ Comment (optional):</pre>
     var r = chosen();
     var product = $('product').value;
     var order = $('order').value.trim();
+    if (/^not\s+given$/i.test(order)) order = '';
     var card = $('card').value.trim();
     var date = $('date').value;
+    if ($('date').validity.rangeOverflow || $('date').validity.rangeUnderflow) date = '';
     var comment = $('comment').value.trim();
     var state = $('state').value;
     var neither = $('neither').checked && !order && !card;
@@ -396,6 +398,7 @@ Comment (optional):</pre>
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('email', 'emailerr', true); bad($('email')); } else { setErr('email', 'emailerr', false); }
     if (!$('product').value) { setErr('product', 'producterr', true); bad($('product')); } else { setErr('product', 'producterr', false); }
     var order = $('order').value.trim(), card = $('card').value.trim(), neither = $('neither').checked;
+    if (/^not\s+given$/i.test(order)) order = '';
     var cardDigits = card.replace(/[\s-]/g, '');
     if (card && !/^[0-9]{4}$/.test(card)) {
       var longCard = /^[0-9]{5,}$/.test(cardDigits);
